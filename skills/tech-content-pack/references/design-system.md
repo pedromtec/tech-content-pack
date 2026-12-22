@@ -1,76 +1,87 @@
-# Design System & Padrões Técnicos (`gslides` CLI)
+# Design System & Padrões Visuais (Agnóstico de Ferramenta)
+
+Este guia define a identidade visual, tipografia, estados visuais e ritmo didático dos slides — aplicável tanto no Google Slides quanto em PowerPoint/PPTX, Slidev, Marp ou Reveal.js.
 
 ## 0. Filosofia Visual: Slides Ultra-Clean & Passos Iterativos
 
-> **Estilo de referência:** deck dark-mode ultra-clean e minimalista (1 micro-mudança por clique, muito espaço negativo em `#212121` e zero parágrafos).
-
-* **Regra da 1 micro-mudança por clique:** prefira **25 a 40 slides extremamente limpos** (que fluem como uma animação ao apertar a seta com transição *Dissolver*) em vez de 15 slides densos.
-  * **Exemplos passo a passo:** nunca pule do passo 1 para o resultado final. Mostre cada iteração individualmente (ex.: abrir uma caixa/nó por slide; separar em cliques distintos *estado inicial → ponteiros/foco → observação (`15 < 19`) → decisão (`L = M + 1`) → ação visual de descarte (`✕`)*).
-  * **Gráficos e diagramas incrementais:** sempre que possível, construa barras, níveis de árvore ou fluxos **1 elemento por slide** com formas vetoriais nativas (ex.: `N` → `N/2` → `N/4` → `N/8` → `1` com a parte descartada apenas contornada em cinza escuro) em vez de colar uma imagem pronta com tudo de uma vez.
+* **Regra da 1 micro-mudança por clique:** prefira **25 a 42 slides extremamente limpos** (que fluem como uma animação ao apertar a seta com transição *Dissolver ~0,3s*) em vez de 15 slides densos.
+  * **Exemplos passo a passo:** nunca pule do passo 1 para o resultado final. Mostre cada iteração individualmente (ex.: abrir 1 linha de código ou 1 elemento por slide; separar em cliques distintos *estado inicial → foco/ponteiro → observação (`16 < 50`) → decisão → ação visual de descarte (`✕`)*).
+  * **Contagem de passos em código:** quando explicar linha a linha, inclua números de linha discretos na margem esquerda do editor e acenda **1 linha + 1 badge por slide**, atualizando a fórmula acumulada no rodapé.
+  * **Gráficos e diagramas incrementais:** sempre que possível, construa barras, cortes pela metade (`n → n/2 → n/4 → n/8 = 1`) ou níveis de escala **1 etapa por slide** com formas vetoriais nativas (mantendo a parte descartada apenas contornada em cinza escuro) em vez de colar uma imagem pronta com tudo de uma vez.
   * **Comparações em 3 tempos (suspense → contraste → síntese):**
-    1. Slide só com o card da Abordagem A (ex.: `ROUND_RECTANGLE` com fundo escuro levemente tingido de âmbar + borda fina `#E65100` e número gigante).
-    2. Slide só com o card da Abordagem B (ex.: `ROUND_RECTANGLE` com fundo escuro tingido de teal + borda fina `#009688` e número gigante).
-    3. Slide síntese combinando gráfico limpo dentro de container arredondado à esquerda + os dois cards arredondados empilhados à direita.
+    1. Card da Abordagem A (superfície escura tingida de âmbar `#2B2118` + borda fina `#E65100` e número grande).
+    2. Card da Abordagem B (superfície escura tingida de teal `#172B2A` + borda fina `#009688` e número grande).
+    3. Slide síntese combinando visualização comparativa + os dois cards.
 * **Zero poluição visual:**
   * Muito espaço negativo em `#212121`.
   * **Zero parágrafos** nos slides — apenas títulos curtos, expressões, fórmulas, rótulos de 2–6 palavras ou blocos de código limpos.
-  * **Estados visuais inequívocos:** fechado/neutro (`#2E2E2E` com `?`), foco atual (azul `#1565C0` ou laranja `#E65100`), descartado (`✕` coral `#EF5350` com borda fina coral sobre a caixa), histórico apagado (`#252525` com texto `#555555`), sucesso/encontrado (verde `#2E7D32`).
+  * **Estados visuais inequívocos:**
+    * Neutro / fechado: `#2E2E2E`
+    * Foco atual: azul `#1565C0` ou laranja `#E65100`
+    * Descartado: fundo apagado `#252525` (texto `#555555`) + `✕` coral `#EF5350`
+    * Histórico apagado: `#252525` (texto `#616161`)
+    * Sucesso / encontrado: verde `#2E7D32`
+* **Zona livre para câmera (aulas gravadas para YouTube):**
+  * Se a aula for gravada com webcam em picture-in-picture no canto inferior direito, reserve aproximadamente os últimos **20% de largura × 25% de altura** no canto inferior direito (em canvas `720 × 405`: `x ≥ 565`, `y ≥ 290`) livre de números importantes, badges, última linha de tabela ou referências.
+
+---
 
 ## 1. Canvas e Paleta Dark Mode (Minimalista + One Dark)
 
-* **Dimensões Google Slides (16:9):** `720 x 405` PT.
+* **Proporção 16:9:** referência `720 × 405 PT` (ou `1920 × 1080 px`).
 * **Fundos e superfícies:**
   * Canvas principal: `#212121`
   * Janela de código / card escuro: `#1A1D24`
-  * Barra superior do editor (macOS): `#252932` (3 bolinhas `ELLIPSE` `8x8` em `#FF5F56`, `#FFBD2E`, `#27C93F`)
-  * Borda sutil de editor: `#3A404D` (`outline_weight: 1.0`)
+  * Divisória sutil da barra do editor (macOS): `#2E3440` (`1px`) + 3 bolinhas `8×8` em `#FF5F56`, `#FFBD2E`, `#27C93F`
+  * Borda sutil de editor/card: `#3A404D` (`1pt`)
   * Superfície neutra / pílula: `#2A2D36` ou `#2E2E2E`
   * Estado inativo/apagado: `#252525` (texto `#616161`)
 * **Cores de destaque (semântica):**
-  * **Teal (principal/destaque):** `#009688` | texto claro `#4DD0E1` (Cyan)
-  * **Blue (Etapa 1 / passo ativo):** `#1565C0` | texto claro `#82AAFF`
-  * **Purple (Walker / ESLint / Keywords):** `#6A1B9A` | texto claro `#C792EA`
-  * **Amber (Alertas / Regras / Ponteiros):** `#E65100` | fundo escuro `#3B2412` | texto claro `#FFAB40`
-  * **Green (Sucesso / Encontrado / Strings):** `#2E7D32` | fundo escuro `#1E3A2F` | texto claro `#81C784`
-  * **Coral/Red (Erro / SyntaxError):** fundo escuro `#3A2222` | texto claro `#F07178`
+  * **Teal (principal/destaque):** `#009688` | fundo `#172B2A` | texto claro `#4DD0E1`
+  * **Blue (passo ativo / linear):** `#1565C0` | texto claro `#82AAFF`
+  * **Purple (keywords / estrutura):** `#6A1B9A` | fundo `#25202E` | texto claro `#C792EA`
+  * **Amber (alertas / pior caso / ponteiros):** `#E65100` | fundo `#2B2118` ou `#3B2412` | texto claro `#FFAB40`
+  * **Green (sucesso / encontrado / `O(1)`):** `#2E7D32` | fundo `#1E3A2F` | texto claro `#81C784`
+  * **Coral/Red (erro / armadilha / `O(n²)` / `O(2^n)`):** fundo `#3A2222` | texto claro `#F07178`
 * **Texto:**
   * Primário: `#FFFFFF`
   * Secundário/muted: `#9E9E9E` ou `#CFD8DC`
   * Código base: `#EEFFFF`
 
+---
+
 ## 2. Tipografia
 
-* **Títulos e corpo:** `Roboto`
+* **Títulos e corpo:** `Roboto` (ou sans-serif geométrica equivalente como `Inter`)
   * Capa título: `46–52pt` bold
-  * Seção divisória: `50–52pt` bold + barrinha divisória `120x4` + subtítulo `20pt`
-  * Tag superior do slide (`add_top_tag`): `20pt` bold, `y: 18–24`, centralizado
-  * Corpo de cards: `12.5–14pt`, `line_spacing: 135–155`
-* **Código, tokens, índices e nós AST:** `Roboto Mono`
-  * Janelas de código: `10–16pt` conforme número de linhas (sempre conferir folga vertical de pelo menos `15pt` acima e abaixo no PDF exportado!)
-  * Pseudocódigo progressivo (1 bloco/linha por slide): `21–22pt`, linhas antigas em `#6E7681`, linhas novas em `#FFFFFF` bold.
+  * Seção divisória: `48–52pt` bold + barrinha divisória `120×4` em `#009688` + subtítulo `18–20pt`
+  * Tag superior do slide: `20pt` bold, centralizado no topo (`y ≈ 18–24`)
+  * Corpo de cards: `12.5–14pt`, `line-height: 1.35–1.55`
+* **Código, fórmulas, índices e métricas:** `Roboto Mono` (ou `JetBrains Mono`)
+  * Janelas de código: `11–15pt` conforme número de linhas (sempre garantir folga vertical de pelo menos `15pt` acima e abaixo)
+  * Pseudocódigo progressivo (1 linha/bloco por slide): `20–22pt`, linhas antigas em `#6E7681`, linhas novas em `#FFFFFF` bold.
 
-## 3. Syntax Highlighting One Dark (via `style-text`)
+---
 
-Como o `add-textbox` não retorna placeholder ID em batch, execute em **2 passos**:
-1. **Pass 1:** Criar todos os slides, shapes, conectores, textboxes e `set-notes` em um único `gslides mutate batch ... --json`.
-2. **Pass 2:** Ler `gslides readonly info <PRES_ID> --json` para obter o `objectId` de cada caixa de código e aplicar `style-shape` (borda `#3A404D`) + `style-text` token a token:
-   * Keywords (`const`, `let`, `var`, `function`, `if`, `else`, `return`, `while`, `for`, `import`, `from`): `#C792EA` bold
-   * Funções/métodos: `#82AAFF` bold
-   * Objetos globais (`Math`, `console`, `walk`): `#FFCB6B`
-   * Propriedades / chaves JSON: `#F07178` (chaves JSON em bold)
-   * Strings (`"..."`): `#C3E88D`
-   * Números: `#F78C6C`
-   * Operadores / pontuação (`===`, `==`, `<=`, `+`, `-`, `{ }`, `[ ]`): `#89DDFF`
-   * Comentários (`// ...`): `#676E95` italic
+## 3. Paleta de Syntax Highlighting (One Dark)
 
-## 4. Regras Técnicas e Pegadinhas do `gslides`
+Aplicar a qualquer linguagem escolhida pelo usuário:
 
-* **Sempre deletar placeholders padrão na capa (`p`):** comece o batch com `delete-element` em `i0` e `i1`.
-* **Caixinhas de vetores / tokens:** usar `add-textbox` individuais com `"content_alignment": "MIDDLE"` e `"alignment": "center"` — **nunca** `add-table`, pois a API via batch não centraliza células verticalmente.
-* **Conectores de árvores/fluxos:** preferir linhas ortogonais (`add-line` com `width: 0` ou `height: 0`) para evitar setas invertidas ou ângulos tortos.
-* **Nunca usar `resize-element` em textboxes:** ele aplica escala e distorce tamanho/fonte. Para redimensionar um textbox já existente, use `delete-element` + `add-textbox` nas coordenadas exatas.
-* **Ilustrações via `image-generator` (Nano Banana) — Capa e Slides Conceituais:**
-  * **Capa padrão:** título à esquerda + barrinha teal (sem subtítulo de stack) sobre uma ilustração vetorial minimalista 16:9 gerada via `image-generator` com espaço negativo à esquerda e arte conceitual à direita.
-  * **Quando usar nos demais slides:** sempre que um conceito abstrato, analogia ou abertura de bloco ganhar clareza com uma ilustração editorial limpa (enquanto fluxos passo a passo, código, tabelas e gráficos incrementais continuam em formas vetoriais nativas).
-  * **Regras obrigatórias da imagem:** fundo sólido 100% uniforme `#212121` (sem gradientes, vinhetas ou bordas, para fundir no canvas), **ZERO texto/letras/números** (evita typos) e inserção via `gslides mutate insert-image-from-file` preservando exatamente a proporção 16:9 (`--x 0 --y 0 --width 720 --height 405` em capas full-bleed), sempre **antes** de adicionar caixas de texto por cima (respeitando o z-order).
-* **Validação visual no sandbox:** `export-thumbnail` pode ser bloqueado por proxy em sandbox; use `gslides readonly export <PRES_ID> <scratch>/deck.pdf --format pdf` (funciona dentro do sandbox!) e inspecione **todas as páginas** com `read_file`.
+* **Keywords** (`function`, `const`, `let`, `for`, `while`, `if`, `else`, `return`, `new`, `class`, `def`, `int`, `bool`, etc.): `#C792EA` bold
+* **Funções e métodos:** `#82AAFF` bold
+* **Tipos / Objetos globais** (`Math`, `Set`, `Array`, `console`, `std`, `vector`, etc.): `#FFCB6B`
+* **Propriedades / chaves** (`.length`, chaves JSON): `#F07178`
+* **Strings e caracteres:** `#C3E88D`
+* **Números:** `#F78C6C`
+* **Operadores e pontuação** (`===`, `<=`, `+=`, `++`, `{ }`, `[ ]`, `( )`): `#89DDFF`
+* **Comentários (`// ...`, `# ...`):** `#676E95` italic
+
+---
+
+## 4. Ilustrações na Capa e Slides Conceituais
+
+* **Capa padrão:** título à esquerda + barrinha teal `#009688` sobre uma ilustração vetorial minimalista 16:9 com espaço negativo à esquerda (~45–50%) e arte conceitual à direita.
+* **Regras obrigatórias de qualquer ilustração:**
+  * Fundo sólido 100% uniforme `#212121` (sem gradientes, vinhetas ou bordas, para fundir perfeitamente no canvas).
+  * **ZERO texto, letras ou números embutidos na imagem** (evita typos; adicione rótulos ou títulos como texto vetorial nativo do slide por cima da imagem).
+* **Fallback sem gerador de imagem:** caso o agente não disponha de ferramenta/MCP de geração de imagem, crie um **SVG minimalista** limpo com as cores desta paleta ou entregue o prompt pronto ao usuário.
