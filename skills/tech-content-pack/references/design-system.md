@@ -2,7 +2,7 @@
 
 ## 0. Filosofia Visual: Slides Ultra-Clean & Passos Iterativos
 
-> **Estilo de referência:** deck minimalista dark-mode estilo Harvard CS50 (1 micro-mudança por clique, muito espaço negativo em `#212121` e zero parágrafos).
+> **Estilo de referência:** deck dark-mode ultra-clean e minimalista (1 micro-mudança por clique, muito espaço negativo em `#212121` e zero parágrafos).
 
 * **Regra da 1 micro-mudança por clique:** prefira **25 a 40 slides extremamente limpos** (que fluem como uma animação ao apertar a seta com transição *Dissolver*) em vez de 15 slides densos.
   * **Exemplos passo a passo:** nunca pule do passo 1 para o resultado final. Mostre cada iteração individualmente (ex.: abrir uma caixa/nó por slide; separar em cliques distintos *estado inicial → ponteiros/foco → observação (`15 < 19`) → decisão (`L = M + 1`) → ação visual de descarte (`✕`)*).
@@ -16,7 +16,7 @@
   * **Zero parágrafos** nos slides — apenas títulos curtos, expressões, fórmulas, rótulos de 2–6 palavras ou blocos de código limpos.
   * **Estados visuais inequívocos:** fechado/neutro (`#2E2E2E` com `?`), foco atual (azul `#1565C0` ou laranja `#E65100`), descartado (`✕` coral `#EF5350` com borda fina coral sobre a caixa), histórico apagado (`#252525` com texto `#555555`), sucesso/encontrado (verde `#2E7D32`).
 
-## 1. Canvas e Paleta Dark Mode (Estilo CS50 + One Dark)
+## 1. Canvas e Paleta Dark Mode (Minimalista + One Dark)
 
 * **Dimensões Google Slides (16:9):** `720 x 405` PT.
 * **Fundos e superfícies:**

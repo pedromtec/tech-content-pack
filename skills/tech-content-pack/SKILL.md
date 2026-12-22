@@ -1,8 +1,8 @@
 ---
 name: tech-content-pack
 description: >-
-  Creates a complete, didactic Portuguese technical content pack in dark-mode
-  CS50 style, step-by-step with user review gates: first the slide-by-slide
+  Creates a complete, didactic Portuguese technical content pack in minimalist
+  dark-mode style, step-by-step with user review gates: first the slide-by-slide
   lesson script/mini-article, second the Google Slides presentation (gslides
   CLI), and optionally (only after the slides are finalized and reviewed)
   social media assets for YouTube (titles, description, 16:9 thumbnails),
@@ -12,7 +12,7 @@ description: >-
   programming or computer science topic.
 ---
 
-# Tech Content Pack (Roteiro → Slides CS50 → Redes Sociais Opcionais)
+# Tech Content Pack (Roteiro → Slides Dark-Mode → Redes Sociais Opcionais)
 
 Workflow didático em **etapas com pausa para revisão**, para transformar qualquer tema técnico (algoritmos, compiladores, arquitetura, ferramentas JS/TS, engenharia de software) em aula, slides e — opcionalmente — assets de divulgação em **português do Brasil (PT-BR)**.
 
@@ -34,11 +34,11 @@ Workflow didático em **etapas com pausa para revisão**, para transformar qualq
 
 ## Etapa 1 — Roteiro & Mini Artigo da Aula *(Sempre Primeiro)*
 
-Antes de abrir o Google Slides, ajude o usuário a estruturar o conteúdo com clareza didática (estilo Harvard CS50):
+Antes de abrir o Google Slides, ajude o usuário a estruturar o conteúdo com clareza didática e progressão visual limpa:
 
 1. **Alinhar o recorte** (se algo estiver em aberto, pergunte rapidamente antes de redigir: foco/nível do público, exemplo principal, se haverá live coding).
 2. **Criar o artefato `<tema>_roteiro.md`** (`UserFacing: true`) contendo:
-   - **Mapa slide a slide (preferir 25 a 40 slides leves e rápidos a 15 slides cheios)** seguindo o arco CS50 com **passos iterativos**:
+   - **Mapa slide a slide (preferir 25 a 40 slides leves e rápidos a 15 slides cheios)** seguindo um arco didático com **passos iterativos**:
      1. **Capa ultra-clean com ilustração (Nano Banana):** apenas **título + barrinha teal + ilustração conceitual minimalista** (sem poluir a capa com subtítulo de stack/tecnologias).
      2. Diagrama "caixa preta" (`entrada → [ ferramenta/conceito ] → saída`) limpo, direto e inicialmente agnóstico a marca/stack (deixando a stack específica para o slide de transição antes dos exemplos práticos).
      3. Problema/exemplo inicial fechado ou provocação visual para engajar a plateia.
@@ -47,7 +47,7 @@ Antes de abrir o Google Slides, ajude o usuário a estruturar o conteúdo com cl
      6. Pseudocódigo (quando aplicável) revelado 1 linha/bloco por slide + código real em **JavaScript/TypeScript** em janela limpa estilo macOS.
      7. Construção visual incremental de diagramas/escalas (1 barra, 1 nível ou 1 card de destaque por slide até o slide síntese final comparativo).
      8. Fechamento / ponte para o código ao vivo (com links `file://` para os arquivos do workspace, se existir).
-   - **Mini artigo explicativo** aprofundando cada seção (com diagramas Mermaid, ganchos interativos estilo CS50 e seção de **Perguntas Frequentes da Plateia — Q&A**).
+   - **Mini artigo explicativo** aprofundando cada seção (com diagramas Mermaid, ganchos interativos para engajar a audiência e seção de **Perguntas Frequentes da Plateia — Q&A**).
 3. **⏸️ Pausa obrigatória para revisão:** apresente o roteiro ao usuário e pergunte se quer ajustar exemplos, profundidade ou ordem antes de avançar para a criação dos slides.
 
 ---
